@@ -1,27 +1,30 @@
 import java.util.*;
 
 public class SortCharactersByFrequency {
-    public static void main(String[] args) {
-        // PriorityQueue<Character, Integer> pq  = new PriorityQueue<>();
-        char n = '5';
-        int ch = 'B' - 'A';
-        // ch++;
-        // System.out.println(++n);
-        // char[][] freq = new char[2][3];
-        char[][] arr = {{'c','a','b'},{'3','6','2'}};
+    public static String frequencySort(String s){
+        HashMap<Character, Integer> freqMap = new HashMap<>();
 
-        for(char[] r: arr){
-            Arrays.sort(r);
+        for(char c: s.toCharArray()){
+            freqMap.put(c, freqMap.getOrDefault(c, 0) + 1);
         }
-        for(int i=0; i<arr.length; i++){
-            for(int j=0; j<arr[0].length; j++){
-                System.out.print(arr[i][j]);
+
+        PriorityQueue<Map.Entry<Character, Integer>> pq = new PriorityQueue<>((a, b) -> b.getValue() - a.getValue());
+
+        pq.addAll(freqMap.entrySet());
+
+        StringBuilder sb = new StringBuilder();
+        while(!pq.isEmpty()){
+            Map.Entry<Character, Integer> entry = pq.poll();
+            char ch = entry.getKey();
+            int count = entry.getValue();
+            for(int i=0; i<count; i++){
+                sb.append(ch);
             }
-            System.out.println();
         }
 
+        return sb.toString();
+    }
+    public static void main(String[] args) {
         
-        
-
     }
 }
